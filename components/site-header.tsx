@@ -17,7 +17,7 @@ export function Logo() {
         alt=""
         width={1577}
         height={663}
-        className="h-8 w-auto mix-blend-multiply"
+        className="h-8 w-auto"
         priority
       />
       <span className="flex flex-col leading-none">
