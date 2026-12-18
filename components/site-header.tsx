@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { Phone } from 'lucide-react'
 import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/contact'
+import { TricoloreStripe } from '@/components/italy-flag'
 
 const links = [
   { href: '#services', label: 'Services' },
@@ -33,6 +34,7 @@ export function Logo() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur">
+      <TricoloreStripe />
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
         <Logo />
         <nav aria-label="Main" className="hidden md:block">
@@ -48,7 +50,7 @@ export function SiteHeader() {
         </nav>
         <a
           href={PHONE_TEL}
-          className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          className="flex shrink-0 items-center gap-2 rounded-full whitespace-nowrap bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
         >
           <Phone className="size-4 text-gold-light" aria-hidden="true" />
           <span className="hidden sm:inline">{PHONE_DISPLAY}</span>

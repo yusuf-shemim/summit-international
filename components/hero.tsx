@@ -1,6 +1,7 @@
 import Image from 'next/image'
-import { ArrowRight, Plane } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PHONE_TEL, WHATSAPP_URL } from '@/lib/contact'
+import { ItalyFlag } from '@/components/italy-flag'
 
 const passFields = [
   { label: 'Passenger', value: 'Future student' },
@@ -24,14 +25,20 @@ function BoardingPass() {
           <p className="font-heading text-3xl font-semibold">ADD</p>
           <p className="text-xs text-muted-foreground">Addis Ababa</p>
         </div>
-        <div className="flex flex-1 items-center gap-2 text-gold" aria-hidden="true">
-          <span className="h-px flex-1 border-t border-dashed border-gold" />
-          <Plane className="size-4" />
-          <span className="h-px flex-1 border-t border-dashed border-gold" />
+        <div className="relative h-6 flex-1" aria-hidden="true">
+          <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-gold" />
+          <span className="pass-plane">
+            <span className="pass-plane-flip block">
+              <Image src="/images/summit-plane.png" alt="" width={214} height={156} className="h-4 w-auto rotate-[30deg]" />
+            </span>
+          </span>
         </div>
-        <div className="text-right">
+        <div className="flex flex-col items-end">
           <p className="font-heading text-3xl font-semibold">ITA</p>
-          <p className="text-xs text-muted-foreground">Italy</p>
+          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <ItalyFlag className="h-2.5 w-4" />
+            Italy
+          </p>
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 px-5 py-5">
@@ -55,15 +62,27 @@ export function Hero() {
   return (
     <section id="top" className="mx-auto grid max-w-6xl gap-12 px-5 pt-12 pb-20 md:pt-20 lg:grid-cols-12 lg:gap-10">
       <div className="flex flex-col justify-center gap-8 lg:col-span-6">
-        <p className="rise font-heading text-xs font-semibold tracking-[0.3em] text-gold uppercase">
+        <p className="rise flex items-center gap-3 font-heading text-xs font-semibold tracking-[0.3em] text-gold uppercase">
+          <ItalyFlag wave />
           Study in Italy consultancy
         </p>
-        <h1
-          className="rise font-heading text-4xl leading-tight font-semibold text-balance md:text-6xl md:leading-[1.05]"
-          style={{ animationDelay: '100ms' }}
-        >
-          Your climb to an Italian university starts here.
-        </h1>
+        <div className="relative overflow-x-clip py-2">
+          <h1
+            className="rise font-heading text-4xl leading-tight font-semibold text-balance md:text-6xl md:leading-[1.05]"
+            style={{ animationDelay: '100ms' }}
+          >
+            Your climb to an Italian university starts here.
+          </h1>
+          <div className="title-plane" aria-hidden="true">
+            <Image
+              src="/images/summit-plane.png"
+              alt=""
+              width={214}
+              height={156}
+              className="relative h-8 w-auto drop-shadow-sm md:h-12"
+            />
+          </div>
+        </div>
         <p
           className="rise max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground"
           style={{ animationDelay: '200ms' }}

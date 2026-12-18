@@ -10,6 +10,9 @@
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-gold-light: var(--gold-light);
+  --color-italy-green: var(--italy-green);
+  --color-italy-white: var(--italy-white);
+  --color-italy-red: var(--italy-red);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -55,6 +58,10 @@
   /* Gold accent: deeper tone for legibility on light, brighter tone on dark grey */
   --gold: #8c6f2e;
   --gold-light: #c9a85c;
+  /* Italian tricolore, used only for flag symbols */
+  --italy-green: #009246;
+  --italy-white: #f9f7f1;
+  --italy-red: #ce2b37;
   --gold-foreground: #2f3234;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #dcd5bd;
@@ -90,9 +97,120 @@
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Logo plane crossing the hero title: flies for the first ~40% of the cycle, then rests offscreen */
+@keyframes title-flight {
+  0% {
+    left: -12%;
+    top: 78%;
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  36% {
+    opacity: 1;
+  }
+  42% {
+    left: 104%;
+    top: -14%;
+    opacity: 0;
+  }
+  100% {
+    left: 104%;
+    top: -14%;
+    opacity: 0;
+  }
+}
+
+.title-plane {
+  position: absolute;
+  left: -12%;
+  top: 78%;
+  opacity: 0;
+  animation: title-flight 9s cubic-bezier(0.45, 0.05, 0.4, 1) 0.9s infinite;
+  pointer-events: none;
+}
+
+.title-plane::before {
+  content: '';
+  position: absolute;
+  right: 70%;
+  top: 72%;
+  width: 9rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, transparent, var(--gold-light));
+  transform: rotate(-24deg);
+  transform-origin: right center;
+}
+
+@keyframes pass-flight {
+  0% {
+    left: 0%;
+  }
+  50% {
+    left: calc(100% - 1.25rem);
+  }
+  100% {
+    left: 0%;
+  }
+}
+
+.pass-plane {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  animation: pass-flight 6s ease-in-out infinite;
+}
+
+.pass-plane-flip {
+  animation: pass-flip 6s steps(1) infinite;
+}
+
+@keyframes pass-flip {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes flag-wave {
+  0%,
+  100% {
+    transform: skewY(0deg);
+  }
+  50% {
+    transform: skewY(-3deg);
+  }
+}
+
+.flag-wave {
+  animation: flag-wave 3.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .marquee,
+  .flag-wave,
+  .pass-plane,
+  .pass-plane-flip {
     animation: none;
+  }
+  .title-plane {
+    display: none;
   }
   html {
     scroll-behavior: auto;
