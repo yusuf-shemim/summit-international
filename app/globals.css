@@ -97,76 +97,6 @@
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/*
-  Logo plane crossing the hero title. Transform-only (GPU) animation:
-  X and Y run on nested elements with different easing to trace a smooth arc,
-  while the image banks in 3D. The flight occupies the first 40% of each cycle.
-*/
-.flight-track {
-  container-type: inline-size;
-}
-
-@keyframes title-x {
-  0% {
-    transform: translate3d(-14cqw, 0, 0);
-    opacity: 0;
-  }
-  6% {
-    opacity: 1;
-  }
-  32% {
-    opacity: 1;
-  }
-  40%,
-  100% {
-    transform: translate3d(104cqw, 0, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes title-y {
-  0% {
-    transform: translate3d(0, 30cqw, 0);
-  }
-  40%,
-  100% {
-    transform: translate3d(0, -3cqw, 0);
-  }
-}
-
-@keyframes title-bank {
-  0% {
-    transform: perspective(500px) rotateX(0deg) rotateY(0deg);
-  }
-  20% {
-    transform: perspective(500px) rotateX(22deg) rotateY(-28deg);
-  }
-  40%,
-  100% {
-    transform: perspective(500px) rotateX(0deg) rotateY(0deg);
-  }
-}
-
-.title-plane {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: title-x 10s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
-}
-
-.title-plane-y {
-  will-change: transform;
-  animation: title-y 10s cubic-bezier(0.25, 0.6, 0.4, 1) 0.8s infinite;
-}
-
-.title-plane-bank {
-  will-change: transform;
-  animation: title-bank 10s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
-}
-
 /* Boarding pass plane: glides along the route, then turns around in 3D at each end */
 @keyframes pass-x {
   0% {
@@ -244,13 +174,8 @@
   .marquee,
   .flag-wave,
   .pass-plane,
-  .pass-plane-flip,
-  .title-plane-y,
-  .title-plane-bank {
+  .pass-plane-flip {
     animation: none;
-  }
-  .title-plane {
-    display: none;
   }
   html {
     scroll-behavior: auto;

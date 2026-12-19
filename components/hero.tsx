@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { ArrowRight } from 'lucide-react'
 import { PHONE_TEL, WHATSAPP_URL } from '@/lib/contact'
 import { ItalyFlag } from '@/components/italy-flag'
+import { TitlePlane } from '@/components/title-plane'
 
 const passFields = [
   { label: 'Passenger', value: 'Future student' },
@@ -66,24 +67,14 @@ export function Hero() {
           <ItalyFlag wave />
           Study in Italy consultancy
         </p>
-        <div className="flight-track relative overflow-x-clip py-2">
+        <div className="relative overflow-x-clip py-2">
           <h1
             className="rise font-heading text-4xl leading-tight font-semibold text-balance md:text-6xl md:leading-[1.05]"
             style={{ animationDelay: '100ms' }}
           >
             Your climb to an Italian university starts here.
           </h1>
-          <div className="title-plane" aria-hidden="true">
-            <div className="title-plane-y">
-              <Image
-                src="/images/summit-plane.png"
-                alt=""
-                width={214}
-                height={156}
-                className="title-plane-bank h-7 w-auto md:h-10"
-              />
-            </div>
-          </div>
+          <TitlePlane />
         </div>
         <p
           className="rise max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground"
