@@ -5,6 +5,7 @@ import { Services } from '@/components/services'
 import { Process } from '@/components/process'
 import { WhyItaly } from '@/components/why-italy'
 import { Scholarships } from '@/components/scholarships'
+import { SuccessStories } from '@/components/success-stories'
 import { Faq } from '@/components/faq'
 import { ContactFooter } from '@/components/contact-footer'
 
@@ -19,6 +20,7 @@ export default function Home() {
         <Process />
         <WhyItaly />
         <Scholarships />
+        <SuccessStories />
         <Faq />
       </main>
       <ContactFooter />

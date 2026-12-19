@@ -25,7 +25,7 @@ function BoardingPass() {
           <p className="font-heading text-3xl font-semibold">ADD</p>
           <p className="text-xs text-muted-foreground">Addis Ababa</p>
         </div>
-        <div className="relative h-6 flex-1" aria-hidden="true">
+        <div className="pass-track relative h-6 flex-1" aria-hidden="true">
           <span className="absolute inset-x-0 top-1/2 border-t border-dashed border-gold" />
           <span className="pass-plane">
             <span className="pass-plane-flip block">
@@ -66,7 +66,7 @@ export function Hero() {
           <ItalyFlag wave />
           Study in Italy consultancy
         </p>
-        <div className="relative overflow-x-clip py-2">
+        <div className="flight-track relative overflow-x-clip py-2">
           <h1
             className="rise font-heading text-4xl leading-tight font-semibold text-balance md:text-6xl md:leading-[1.05]"
             style={{ animationDelay: '100ms' }}
@@ -74,13 +74,15 @@ export function Hero() {
             Your climb to an Italian university starts here.
           </h1>
           <div className="title-plane" aria-hidden="true">
-            <Image
-              src="/images/summit-plane.png"
-              alt=""
-              width={214}
-              height={156}
-              className="relative h-8 w-auto drop-shadow-sm md:h-12"
-            />
+            <div className="title-plane-y">
+              <Image
+                src="/images/summit-plane.png"
+                alt=""
+                width={214}
+                height={156}
+                className="title-plane-bank h-7 w-auto md:h-10"
+              />
+            </div>
           </div>
         </div>
         <p

@@ -97,83 +97,121 @@
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Logo plane crossing the hero title: flies for the first ~40% of the cycle, then rests offscreen */
-@keyframes title-flight {
+/*
+  Logo plane crossing the hero title. Transform-only (GPU) animation:
+  X and Y run on nested elements with different easing to trace a smooth arc,
+  while the image banks in 3D. The flight occupies the first 40% of each cycle.
+*/
+.flight-track {
+  container-type: inline-size;
+}
+
+@keyframes title-x {
   0% {
-    left: -12%;
-    top: 78%;
+    transform: translate3d(-14cqw, 0, 0);
     opacity: 0;
   }
-  4% {
+  6% {
     opacity: 1;
   }
-  36% {
+  32% {
     opacity: 1;
   }
-  42% {
-    left: 104%;
-    top: -14%;
-    opacity: 0;
-  }
+  40%,
   100% {
-    left: 104%;
-    top: -14%;
+    transform: translate3d(104cqw, 0, 0);
     opacity: 0;
+  }
+}
+
+@keyframes title-y {
+  0% {
+    transform: translate3d(0, 30cqw, 0);
+  }
+  40%,
+  100% {
+    transform: translate3d(0, -3cqw, 0);
+  }
+}
+
+@keyframes title-bank {
+  0% {
+    transform: perspective(500px) rotateX(0deg) rotateY(0deg);
+  }
+  20% {
+    transform: perspective(500px) rotateX(22deg) rotateY(-28deg);
+  }
+  40%,
+  100% {
+    transform: perspective(500px) rotateX(0deg) rotateY(0deg);
   }
 }
 
 .title-plane {
   position: absolute;
-  left: -12%;
-  top: 78%;
+  left: 0;
+  top: 0;
   opacity: 0;
-  animation: title-flight 9s cubic-bezier(0.45, 0.05, 0.4, 1) 0.9s infinite;
   pointer-events: none;
+  will-change: transform, opacity;
+  animation: title-x 10s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
 }
 
-.title-plane::before {
-  content: '';
-  position: absolute;
-  right: 70%;
-  top: 72%;
-  width: 9rem;
-  height: 2px;
-  border-radius: 9999px;
-  background: linear-gradient(to right, transparent, var(--gold-light));
-  transform: rotate(-24deg);
-  transform-origin: right center;
+.title-plane-y {
+  will-change: transform;
+  animation: title-y 10s cubic-bezier(0.25, 0.6, 0.4, 1) 0.8s infinite;
 }
 
-@keyframes pass-flight {
+.title-plane-bank {
+  will-change: transform;
+  animation: title-bank 10s cubic-bezier(0.45, 0, 0.55, 1) 0.8s infinite;
+}
+
+/* Boarding pass plane: glides along the route, then turns around in 3D at each end */
+@keyframes pass-x {
   0% {
-    left: 0%;
+    transform: translate3d(0, 0, 0);
   }
+  42%,
   50% {
-    left: calc(100% - 1.25rem);
+    transform: translate3d(calc(100cqw - 1.25rem), 0, 0);
+  }
+  92%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pass-turn {
+  0%,
+  42% {
+    transform: perspective(120px) rotateY(0deg);
+  }
+  50%,
+  92% {
+    transform: perspective(120px) rotateY(180deg);
   }
   100% {
-    left: 0%;
+    transform: perspective(120px) rotateY(360deg);
   }
+}
+
+.pass-track {
+  container-type: inline-size;
 }
 
 .pass-plane {
   position: absolute;
+  left: 0;
   top: 50%;
-  translate: 0 -50%;
-  animation: pass-flight 6s ease-in-out infinite;
+  margin-top: -0.5rem;
+  will-change: transform;
+  animation: pass-x 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .pass-plane-flip {
-  animation: pass-flip 6s steps(1) infinite;
-}
-
-@keyframes pass-flip {
-  0% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(-1);
-  }
+  will-change: transform;
+  animation: pass-turn 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @keyframes marquee {
@@ -206,7 +244,9 @@
   .marquee,
   .flag-wave,
   .pass-plane,
-  .pass-plane-flip {
+  .pass-plane-flip,
+  .title-plane-y,
+  .title-plane-bank {
     animation: none;
   }
   .title-plane {
